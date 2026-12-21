@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0e2931;
+  --teal-900: #0e2931;
+  --teal-700: #12484c;
+  --teal-500: #2b7574;
+  --red-700: #861211;
+  --neutral-100: #e2e2e0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--neutral-100);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: "Instrument Serif", serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
