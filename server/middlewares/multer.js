@@ -10,8 +10,12 @@ const storage = multer.diskStorage({
 });
 
 export const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype === "application/pdf") cb(null, true);
+    else cb(new Error("Only PDF allowed"));
+  },
 });
 
 export const uploadAudio = multer({

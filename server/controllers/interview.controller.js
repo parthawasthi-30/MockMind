@@ -11,7 +11,7 @@ export const analyzeResume = async (req, res) => {
     }
 
     const filepath = req.file.path;
-    const fileBuffer = await fs.promises.readFile(filepath);
+    const fileBuffer = req.file.buffer;
     const uint8Array = new Uint8Array(fileBuffer);
     const pdf = await pdfjsLib.getDocument({ data: uint8Array }).promise;
 
