@@ -10,18 +10,14 @@ export const analyzeResume = async (req, res) => {
       return res.status(400).json({ message: "Resume required" });
     }
 
-    const filepath = req.file.path;
-    const fileBuffer = req.file.buffer;
-    const uint8Array = new Uint8Array(fileBuffer);
+    // memory storage: file ka content req.file.buffer mein hai
+    const uint8Array = new Uint8Array(req.file.buffer);
     const pdf = await pdfjsLib.getDocument({ data: uint8Array }).promise;
 
     let resumeText = " ";
-
-    // Extract text from all pages
     for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
       const page = await pdf.getPage(pageNum);
       const content = await page.getTextContent();
-
       const pageText = content.items.map((item) => item.str).join(" ");
       resumeText += pageText + "\n";
     }
@@ -50,8 +46,6 @@ Return strictly JSON:
     const cleaned = aiResponse.replace(/```json|```/g, "").trim();
     const parsed = JSON.parse(cleaned);
 
-    fs.unlinkSync(filepath);
-
     res.json({
       role: parsed.role,
       experience: parsed.experience,
@@ -61,13 +55,9 @@ Return strictly JSON:
     });
   } catch (error) {
     console.error(error);
-    if (req.file && fs.existsSync(req.file.path)) {
-      fs.unlinkSync(req.file.path);
-    }
     return res.status(500).json({ message: error.message });
   }
 };
-
 export const generateQuestion = async (req, res) => {
   try {
     let { role, experience, mode, resumeText, projects, skills } = req.body;
